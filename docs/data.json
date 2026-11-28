@@ -55,15 +55,15 @@
       "subtype",
       "evidence_note"
     ],
-    "count": 22330,
+    "count": 22331,
     "source_label": "AppleLamps/patoshi-addresses independent audit",
     "snapshot_height": 968902,
     "snapshot_utc": "2026-09-27 23:24:41 UTC",
-    "query_utc": "2026-09-27 23:31–23:37 UTC",
-    "total_original_sats": 111650249000000,
-    "total_balance_sats": 111540249000000,
+    "query_utc": "2026-09-27 23:31\u201323:37 UTC",
+    "total_original_sats": 111655249000000,
+    "total_balance_sats": 111545249000000,
     "spent_count": 22,
-    "unspent_count": 22308,
+    "unspent_count": 22309,
     "first_height": 3,
     "last_height": 54311,
     "note": "Curated index: 12 original-list and 18 October-addition entries excluded on co-spend evidence. Balances are original P2PK coinbase outpoints at the recorded spend snapshots, not live UTXO balances. Derived P2PKH-address activity is excluded.",
@@ -78,7 +78,34 @@
     "addition_exclusions": 18,
     "tail_additions_count": 273,
     "tail_spend_checked_utc": "2026-11-28T09:46:18+00:00",
-    "tail_tip_height_observed": 977922
+    "tail_tip_height_observed": 977922,
+    "cross_check_additions_count": 1,
+    "cross_check_spend_checked_utc": "2026-11-28T18:11:47Z",
+    "cross_check_tip_height_observed": 977965
   },
-  "tail_file": "tail_additions.json"
+  "tail_file": "tail_additions.json",
+  "cross_check_additions": [
+    [
+      29,
+      "1GnYgH4V4kHdYEdHwAczRHXwqxdY7xars1",
+      "048e2c3ad3142a375ee969eccb3e14470971d898bc67077f28293245b97afbc509d180829f4cd419c208c8302728dd51a6d88392fb30a09d3ec27dd23fb2346d03",
+      "ad270c3e0fc0bb8483183375e0e9b5eb2793e50c",
+      "c361e2f4581f035dd58b99788347884e046e47b4c17ec347344ff8b24cd377ec",
+      "00000000c57a1b6351208c592eef8eff015d93c899a047fe35b35252a4a59bcb",
+      5000000000,
+      5000000000,
+      0,
+      null,
+      null,
+      null,
+      "2009-01-10 15:31:43+00",
+      2688142130,
+      13,
+      "cross_check_addition",
+      0.99822,
+      1,
+      "Block-level cross-check",
+      "Bitquery high grade; Phase 10 minimum 0.99757. The stricter published-anchors-only fit did not pass."
+    ]
+  ]
 }

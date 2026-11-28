@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <title>Patoshi Addresses</title>
-  <meta name="description" content="Search 22,330 Bitcoin addresses in the curated Patoshi index, with public keys, block data, snapshot spend status and a current USD quote." />
+  <meta name="description" content="Search 22,331 Bitcoin addresses in the curated Patoshi index, with public keys, block data, snapshot spend status and a current USD quote." />
   <style>
     :root {
       color-scheme: light;
@@ -722,12 +722,12 @@
 
     <section class="hero" aria-labelledby="hero-title">
       <div class="hero-copy">
-        <h1 id="hero-title">22,330 early coinbase addresses, indexed.</h1>
+        <h1 id="hero-title">22,331 early coinbase addresses, indexed.</h1>
         <p>Search by address, block height, public key, transaction ID, or hash. Open a result to see its full record and attribution tier.</p>
         <div class="tagline" aria-label="Dataset characteristics">
           <span class="tag">P2PK output #0</span>
           <span class="tag">Heights 3–54,311</span>
-          <span class="tag">21,941 from published list + 389 additions</span>
+          <span class="tag">21,941 from published list + 390 additions</span>
         </div>
         <a class="directory-jump" href="#directory-title">Browse addresses <span aria-hidden="true">↓</span></a>
       </div>
@@ -736,7 +736,7 @@
     <section class="holdings" aria-label="Total indexed value">
       <div class="holding">
         <span class="holding-label">Original coinbase outputs</span>
-        <span class="holding-value"><span id="statOriginal">1,116,502.49</span><span class="holding-unit">BTC</span></span>
+        <span class="holding-value"><span id="statOriginal">1,116,552.49</span><span class="holding-unit">BTC</span></span>
         <span class="holding-meta">Sum of every indexed output at issuance</span>
       </div>
       <div class="holding" id="usdHolding">
@@ -749,12 +749,12 @@
     <dl class="stats" aria-label="Dataset summary">
       <div class="stat">
         <dt>Indexed addresses</dt>
-        <dd id="statCount">22,330</dd>
-        <small>21,941 from published list + 389 additions</small>
+        <dd id="statCount">22,331</dd>
+        <small>21,941 from published list + 390 additions</small>
       </div>
       <div class="stat">
         <dt>No spend found</dt>
-        <dd id="statOpen">22,308</dd>
+        <dd id="statOpen">22,309</dd>
         <small>Spend snapshots: Sep 27, Oct 11, Nov 28</small>
       </div>
       <div class="stat">
@@ -768,7 +768,7 @@
       <div class="directory-head">
         <div class="directory-title">
           <h2 id="directory-title">Address directory</h2>
-          <span class="loaded-state" id="loadState" aria-live="polite">Loading 22,330 records…</span>
+          <span class="loaded-state" id="loadState" aria-live="polite">Loading 22,331 records…</span>
         </div>
         <div class="controls">
           <div class="search-wrap" id="searchWrap">
@@ -823,8 +823,8 @@
 
     <section class="additions-panel" aria-labelledby="additions-title">
       <div class="additions-head">
-        <h2 id="additions-title">389 additions in the index</h2>
-        <p>The index retains 116 earlier additions and adds 273 high-confidence matches past the original cutoff. The evidence tier is retained on every block.</p>
+        <h2 id="additions-title">390 additions in the index</h2>
+        <p>The index contains 116 earlier additions, 273 matches past the original cutoff and one cross-checked early block. Every addition is labeled.</p>
       </div>
       <div class="addition-groups">
         <article class="addition-group">
@@ -839,6 +839,7 @@
         </article>
       </div>
       <p class="anomaly-note"><strong>Post-cutoff additions:</strong> 273 blocks passed the counter-track, nonce-band and nonce-clock checks. The coinbase amount, block inclusion and unspent status of output 0 were independently checked on November 28. <a href="https://github.com/AppleLamps/patoshi-addresses/blob/main/analysis/public_index/TAIL_EXTENSION.md">See the audit and selection rule</a>.</p>
+      <p class="anomaly-note"><strong>Block 29:</strong> Added on the strength of two mining-pattern analyses. Its original 50 BTC reward was unspent at the November 28 check. <a href="https://github.com/AppleLamps/patoshi-addresses/blob/main/analysis/public_index/BLOCK_29.md">See the evidence and attribution limits</a>.</p>
       <p class="anomaly-note"><strong>Excluded from the index:</strong> Co-spend evidence points to other miners for 12 original-list entries and 18 October additions. None appears in search, exports, or totals. See the <a href="https://github.com/AppleLamps/patoshi-addresses/blob/main/analysis/public_index/excluded_outpoints.csv">separate audit file</a>.</p>
     </section>
 
@@ -855,7 +856,7 @@
     <section class="notes" aria-label="Dataset notes">
       <article class="note">
         <h3>Spend-status dates</h3>
-        <p>The original list was spend-checked through block 968,902 on September 27, 2026. The October additions were checked separately on October 11, 2026, and the post-cutoff additions on November 28, 2026. The displayed BTC balance uses those snapshots.</p>
+        <p>The original list was spend-checked through block 968,902 on September 27, 2026. The October additions were checked separately on October 11, 2026, and the post-cutoff additions and block 29 on November 28, 2026. The displayed BTC balance uses those snapshots.</p>
       </article>
       <article class="note">
         <h3>Balance means outpoint balance</h3>
@@ -863,7 +864,7 @@
       </article>
       <article class="note">
         <h3>Audited chain fields</h3>
-        <p>All 22,330 addresses and amounts match their coinbase output-zero scripts. Each record includes the coinbase transaction, block hash, nonce, extraNonce, and proof status; every addition stays visibly labeled.</p>
+        <p>All 22,331 addresses and amounts match their coinbase output-zero scripts. Each record includes the coinbase transaction, block hash, nonce, extraNonce, and proof status; every addition stays visibly labeled.</p>
       </article>
     </section>
   </main>
@@ -881,7 +882,7 @@
     (function () {
       "use strict";
 
-      var DATA_URL = "data.json?v=tail-20261128";
+      var DATA_URL = "data.json?v=block29-20261128";
       var mobileLayout = window.matchMedia("(max-width: 720px)");
       var PAGE_SIZE = mobileLayout.matches ? 18 : 40;
       var F = {
@@ -976,6 +977,7 @@
         if (tier === "2B-confirmed") return "Tier 2B confirmed";
         if (tier === "replication-confirmed") return "Replication match";
         if (tier === "tail_high_confidence") return "High-confidence tail match";
+        if (tier === "cross_check_addition") return "Cross-checked addition";
         return String(tier || "Listed").replace(/_/g, " ");
       }
       function subtypeLabel(subtype) {
@@ -995,7 +997,7 @@
         if (tier === "candidate_95_plus") return "≥95% confidence · structural review";
         if (tier === "2B-confirmed") return "Confirmed · structural counter evidence";
         if (tier === "replication-confirmed") return "Independent fingerprint match";
-        if (tier === "tail_high_confidence") return "Phase 10 model score " + (Number(value) * 100).toFixed(2) + "%";
+        if (tier === "tail_high_confidence" || tier === "cross_check_addition") return "Phase 10 model score " + (Number(value) * 100).toFixed(2) + "%";
         return value == null ? "Not scored" : (Number(value) * 100).toFixed(2) + "%";
       }
       function showToast(message) {
@@ -1066,7 +1068,7 @@
           var globalIndex = row._i;
           var spent = !!row[F.spent];
           var contradicted = row[F.tier] === "listed_contradicted";
-          var candidate = row[F.tier] === "candidate_95_plus" || row[F.tier] === "2B-confirmed" || row[F.tier] === "replication-confirmed" || row[F.tier] === "tail_high_confidence";
+          var candidate = row[F.tier] === "candidate_95_plus" || row[F.tier] === "2B-confirmed" || row[F.tier] === "replication-confirmed" || row[F.tier] === "tail_high_confidence" || row[F.tier] === "cross_check_addition";
           return '<button class="ledger-row" type="button" data-index="' + globalIndex + '" aria-label="View the full record for block ' + row[F.height] + '">' +
             '<span class="height">#' + formatInt(row[F.height]) + '</span>' +
             '<span class="address"><span class="address-main">' + escapeHtml(row[F.p2pkh]) + '</span><span class="address-sub">Mined ' + formatDate(row[F.mined]) + '</span></span>' +
@@ -1276,10 +1278,13 @@
           return Promise.all([getJSON(source), getJSON(manifest.tail_file + "?v=tail-20261128")]).then(function (parts) {
             var raw = parts[0], tail = parts[1].records;
             var base = raw.records.filter(function (row) { return !excluded.has(row[F.height]); });
-            var rows = base.concat(tail);
+            var crossChecked = manifest.cross_check_additions || [];
+            var rows = base.concat(tail, crossChecked);
             var unique = new Set(rows.map(function (row) { return row[F.height]; }));
             if (raw.records.length - base.length !== excluded.size || unique.size !== rows.length ||
                 tail.length !== manifest.meta.tail_additions_count ||
+                crossChecked.length !== (manifest.meta.cross_check_additions_count || 0) ||
+                crossChecked.some(function (row) { return row[F.height] !== 29 || excluded.has(row[F.height]) || row[F.tier] !== "cross_check_addition"; }) ||
                 tail.some(function (row) { return row[F.height] <= 49973 || excluded.has(row[F.height]) || row[F.tier] !== "tail_high_confidence"; }) ||
                 rows.length !== manifest.meta.count ||
                 rows.reduce(function (sum, r) { return sum + r[F.original]; }, 0) !== manifest.meta.total_original_sats ||

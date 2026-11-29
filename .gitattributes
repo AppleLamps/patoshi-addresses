@@ -14,3 +14,6 @@
 /analysis/phase9_nonce_clock/sources/** -text -whitespace
 /analysis/phase9_nonce_clock/results/*.npy -text
 /docs/** text eol=lf
+
+# Preserve the original October public index CSV byte-for-byte.
+/analysis/public_index/october_additions_source.csv -text

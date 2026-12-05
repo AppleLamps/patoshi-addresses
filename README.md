@@ -1,6 +1,6 @@
 # Patoshi Addresses
 
-This curated index contains **22,330 Bitcoin addresses** attributed to Patoshi, representing **1,116,502.49 BTC** at issuance. It excludes 30 entries whose co-spend evidence points to other miners. The underlying research snapshots are preserved separately.
+This curated index contains **22,330 Bitcoin addresses** attributed to Patoshi, representing **1,116,502.49 BTC** at issuance. It excludes 30 entries whose co-spend evidence points to other miners and one October addition that failed a separate mining-counter review. The underlying research snapshots are preserved separately.
 
 **[Search the index and download CSV or JSON](https://applelamps.github.io/patoshi-addresses/).** Exports use the same curated records as the website. The USD figure reprices the recorded BTC snapshot; it does not refresh spend status.
 
@@ -11,7 +11,7 @@ This curated index contains **22,330 Bitcoin addresses** attributed to Patoshi, 
 | | |
 |---|---|
 | Included from the original list | **21,941**, blocks 3 to 49,973 (January 2009 to April 2010) |
-| Included additions | **389**: 116 earlier, 273 post-cutoff |
+| Included additions | **389**: 115 October additions, 273 post-cutoff, and 1 individually cross-checked (block 29) |
 | BTC at issuance | **1,116,502.49** |
 | No spend found at the snapshot | **22,308** addresses, **1,115,402.49 BTC** |
 | Spent at the snapshot | **22** addresses: 19 from the original list, 3 from the additions |
@@ -23,7 +23,7 @@ This curated index contains **22,330 Bitcoin addresses** attributed to Patoshi, 
 | File | What it holds |
 |---|---|
 | [Public index and CSV/JSON exports](https://applelamps.github.io/patoshi-addresses/) | **The default list.** Search or export the curated 22,330 entries |
-| [Excluded outpoints](analysis/public_index/excluded_outpoints.csv) | All 30 excluded entries, their old tier, co-spend evidence and spending transactions. Not part of the public index |
+| [Excluded outpoints](analysis/public_index/excluded_outpoints.csv) | The 30 original exclusions, their co-spend evidence and spending transactions. See also the [December 5 recheck](analysis/public_index/DECEMBER_2026_RECHECK.md) of block 30,123. Not part of the public index |
 | [Original-list research input](patoshi_p2pkh_addresses.csv) | Historical 21,953-row source used by the analysis scripts. Includes 12 later exclusions; not the current download |
 | [`analysis/phase8/revised_list.csv`](analysis/phase8/revised_list.csv) | Every block from 0 to 54,619 with its Patoshi probability, tier, evidence and address |
 | [`analysis/phase2_bigquery/spend_status_all.csv`](analysis/phase2_bigquery/spend_status_all.csv) | Spend status of every original-list address, with the spending transaction where one exists |
@@ -42,11 +42,11 @@ Four rewards include transaction fees; every other one is exactly 50 BTC.
 | 23,079 | 50.12 BTC |
 | 28,507 | 50.22 BTC |
 
-**About the address format.** In 2009 the Bitcoin client paid block rewards in an older output format called P2PK, before `1…` addresses were the norm. Each address in this list is the standard `1…` address for that reward, which is what wallets and block explorers show. Whether a reward was spent depends on its original output, not on later activity at the address. Since 2009, people have also sent 82,151 later payments to these addresses, of which about 7.05 BTC remains unspent; those are separate from the rewards ([Phase 3](analysis/phase3/REPORT.md)).
+**About the address format.** In 2009 the Bitcoin client paid block rewards in an older output format called P2PK, before `1…` addresses were the norm. Each address in this list is the standard `1…` address for that reward, which is what wallets and block explorers show. Whether a reward was spent depends on its original output, not on later activity at the address. The site's **Original reward remaining** and the CSV field `balance_btc` measure that output alone, not all BTC tied to the key. For instance, block 9's reward was spent in block 170, while change and later deposits remained tied to the same key. Since 2009, people have also sent 82,151 later payments to these addresses, of which about 7.05 BTC remains unspent; those are separate from the rewards ([Phase 3](analysis/phase3/REPORT.md)).
 
 ### Public-index exclusions
 
-The website removes 12 entries from the original list and 18 from the October additions. The excluded outputs were verified on chain and all 30 were spent, but the repo’s co-spend classifier points to other miners. Removing them reduces the issuance total by **1,500 BTC** and leaves the snapshot unspent total unchanged. The 116 retained additions include 3 spent rewards.
+The website removes 12 entries from the original list and 18 from the October additions. The excluded outputs were verified on chain and all 30 were spent, but the repo’s co-spend classifier points to other miners. Removing them reduces the issuance total by **1,500 BTC** and leaves the snapshot unspent total unchanged. The separate December 5 counter-track recheck removes October addition **block 30,123**; the 115 retained October additions include 3 spent rewards. [Evidence and exact outpoint](analysis/public_index/DECEMBER_2026_RECHECK.md).
 
 See the [exclusion audit](analysis/public_index/README.md) for the rule, evidence and reproduction command. The [October source list](analysis/public_index/october_additions_source.csv) is archived as an audit input, not a Patoshi download.
 

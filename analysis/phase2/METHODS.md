@@ -20,7 +20,7 @@ python scripts/phase2_analyze.py --permutations 1999
 python -m unittest discover -s tests -p test_phase2.py -v
 ```
 
-The collector is standard-library Python; the offline analyzer additionally uses NumPy. On this machine the working interpreter is `C:\Users\lucas\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe`.
+The collector is standard-library Python; the offline analyzer additionally uses NumPy. On this machine the working interpreter is `C:\Users\user\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe`.
 
 - An OS-held lock prevents concurrent collectors. A crash releases the lock automatically. `analysis/phase2/job.json` records the background PID; `progress.json` is updated after each batch of 32 tasks. `collector.log` and `collector-error.log` hold stdout/stderr.
 - The launch uses PowerShell `Start-Process -WindowStyle Hidden`, with explicit repository working directory and stdout/stderr redirection. A computer shutdown stops it; restart with the identical `full` command. Resume reuses successful responses and normalized results.

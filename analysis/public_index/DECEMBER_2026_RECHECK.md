@@ -14,7 +14,7 @@ Block 30,124 did not spend in the same transaction as 30,123. It belongs to a se
 
 ## Older additions that do not clear the later score floor
 
-Reconstructed the published index from the pinned baseline, manifest, and extensions, then joined the October additions by height to Phase 10. Of 115 remaining October additions, **70** do not reach a minimum posterior of 0.90 across the five counter-track settings, the score floor used for the 273 post-cutoff additions. Forty-five reach that floor; this does not mean they all pass the additional filter conditions. The inherited list is a different cohort: all 21,941 currently retained inherited rows are `listed_uncontradicted` under Phase 10, which means no exclusion from that test, not verified identity. Block 29 is a separate cross-check with its published caveat.
+Reconstructed the published index from the pinned baseline, manifest, and extensions, then joined the October additions by height to Phase 10. Of 115 remaining October additions, **70** do not reach a minimum posterior of 0.90 across the five counter-track settings, the score floor used for the 273 post-cutoff additions. Forty-five reach that floor; this does not mean they all pass the additional filter conditions. The inherited list is a different cohort: all 21,941 inherited rows retained at that stage are `listed_uncontradicted` under Phase 10, which means no exclusion from that test, not verified identity. Block 29 is a separate cross-check with its published caveat.
 
 The following are review flags, not proof of a different miner. All 70 are withheld from the public website, downloads, and totals, but remain here and in the October source and Phase 10 model files. Block 30,123 is separately excluded on contrary attribution evidence:
 
@@ -26,3 +26,5 @@ The following are review flags, not proof of a different miner. All 70 are withh
 | No Patoshi evidence in this model | 5 | 25056, 27402, 30231, 44802, 47887 |
 
 All five in the bottom tier miss the nonce band. Four were still unspent when checked. Block 44,802 was spent in 2011; its co-spend evidence remains undetermined rather than pointing to a specific alternative miner.
+
+A subsequent [strong-match pass](STRICT_PUBLIC_INDEX.md) withheld 1,035 inherited rows and cross-check block 29. It did not change the October findings reported above.

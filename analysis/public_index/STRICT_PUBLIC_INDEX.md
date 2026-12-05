@@ -1,0 +1,9 @@
+# Strong-match public index review
+
+Rechecked the 1,036 borderline entries against the Phase 6 and Phase 10 tables, the original coinbase data, the Phase 10 suspect list, and the documented-payment anchors. The stricter public criterion is a nonce-band and mining-counter-track match for inherited entries, or a directly documented funding link. The 318 previously retained additions are outside the 1,036-entry review. All pass the five-setting score floor and the nonce band. All 273 tail entries and 44 of 45 October additions also have an explicit primary counter-track fit. October block 26,335 passes the October model score screen (minimum 0.95086) but has no evaluated fit in the primary track column; it was not part of the borderline cohort. This is a publishing rule, not proof of identity.
+
+- **1,035 inherited entries:** both model tables have no positive counter-track fit. Of these, 169 are the previously flagged stock-clock-compatible candidates; the other 866 are not classified as another miner. None has one of the six documented-payment links.
+- **Block 29:** its primary score was 0.99822, and its minimum score was 0.99757. The published-anchors-only counter fit did not pass, so it is withheld under the strict rule rather than relabeled as another miner.
+- **21,224 kept public:** 20,906 inherited entries, 45 October additions, and 273 post-cutoff additions. All six documented-payment anchors remain. The earlier 70 withheld October entries and 31 attribution exclusions stay off the public index.
+
+The [full list of 1,036 withheld records](strict_withheld.csv) includes addresses, exact coinbase transactions, snapshot amounts, flags, and the reason for withholding. The source data and earlier model files are unchanged. Published totals are 1,061,202.27 BTC at issuance and 1,060,252.27 BTC in original rewards with no spend recorded at the respective snapshots; 19 retained rewards are recorded spent.

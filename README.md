@@ -1,6 +1,6 @@
 # Patoshi Addresses
 
-This curated index contains **22,260 Bitcoin addresses** attributed to Patoshi, representing **1,113,002.49 BTC** at issuance. It excludes 30 entries whose co-spend evidence points to other miners and one October addition that failed a separate mining-counter review. It also withholds 70 October additions below the later score floor. The underlying research snapshots and flagged records are preserved separately.
+This curated index contains **21,224 Bitcoin addresses** attributed to Patoshi, representing **1,061,202.27 BTC** at issuance. It excludes 30 entries whose co-spend evidence points to other miners and one October addition that failed a separate mining-counter review. It also withholds 70 October additions below the later score floor and 1,036 borderline entries that did not meet the [strong-match standard](analysis/public_index/STRICT_PUBLIC_INDEX.md). The underlying research snapshots and flagged records are preserved separately.
 
 **[Search the index and download CSV or JSON](https://applelamps.github.io/patoshi-addresses/).** Exports use the same curated records as the website. The USD figure reprices the recorded BTC snapshot; it does not refresh spend status.
 
@@ -10,11 +10,11 @@ This curated index contains **22,260 Bitcoin addresses** attributed to Patoshi, 
 
 | | |
 |---|---|
-| Included from the original list | **21,941**, blocks 3 to 49,973 (January 2009 to April 2010) |
-| Included additions | **319**: 45 October additions, 273 post-cutoff, and 1 individually cross-checked (block 29) |
-| BTC at issuance | **1,113,002.49** |
-| No spend found at the snapshot | **22,240** addresses, **1,112,002.49 BTC** |
-| Spent at the snapshot | **20** addresses: 19 from the original list, 1 from the additions |
+| Included from the original list | **20,906**, blocks 3 to 49,973 (January 2009 to April 2010) |
+| Included additions | **318**: 45 October additions and 273 post-cutoff |
+| BTC at issuance | **1,061,202.27** |
+| No spend found at the snapshot | **21,205** addresses, **1,060,252.27 BTC** |
+| Spent at the snapshot | **19** addresses: 18 from the original list, 1 from the additions |
 | Spend status checked through | block 968,902 (27 September 2026) for the original list; 11 October 2026 for the October additions; 28 November 2026 for the post-cutoff additions |
 | Best estimate of all Patoshi blocks | **about 22,481** (95% interval 22,388 to 22,572), about 1.124M BTC ([Phase 8](analysis/phase8/REPORT.md)) |
 
@@ -22,7 +22,7 @@ This curated index contains **22,260 Bitcoin addresses** attributed to Patoshi, 
 
 | File | What it holds |
 |---|---|
-| [Public index and CSV/JSON exports](https://applelamps.github.io/patoshi-addresses/) | **The default list.** Search or export the curated 22,260 entries |
+| [Public index and CSV/JSON exports](https://applelamps.github.io/patoshi-addresses/) | **The default list.** Search or export the curated 21,224 entries |
 | [Excluded outpoints](analysis/public_index/excluded_outpoints.csv) | The 30 original exclusions, their co-spend evidence and spending transactions. See also the [December 5 recheck](analysis/public_index/DECEMBER_2026_RECHECK.md) of block 30,123. Not part of the public index |
 | [Original-list research input](patoshi_p2pkh_addresses.csv) | Historical 21,953-row source used by the analysis scripts. Includes 12 later exclusions; not the current download |
 | [`analysis/phase8/revised_list.csv`](analysis/phase8/revised_list.csv) | Every block from 0 to 54,619 with its Patoshi probability, tier, evidence and address |

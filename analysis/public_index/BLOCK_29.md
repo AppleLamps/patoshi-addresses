@@ -1,5 +1,7 @@
 # Block 29: cross-checked early addition
 
+**Current status:** withheld from the public index after the [strong-match review](STRICT_PUBLIC_INDEX.md); the historical evidence and original decision below are preserved.
+
 Block 29 was mined January 10, 2009 at 15:31:43 UTC. It is the only entry added in this update. It is not in the inherited public block list and is not part of the later 273-block extension.
 
 | Evidence | Result |

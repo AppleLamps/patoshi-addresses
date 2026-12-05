@@ -17,3 +17,6 @@
 
 # Preserve the original October public index CSV byte-for-byte.
 /analysis/public_index/october_additions_source.csv -text
+
+# Preserve the PNG social card byte-for-byte.
+/docs/patoshi-register-card.png binary

@@ -16,7 +16,7 @@ Block 30,124 did not spend in the same transaction as 30,123. It belongs to a se
 
 Reconstructed the published index from the pinned baseline, manifest, and extensions, then joined the October additions by height to Phase 10. Of 115 remaining October additions, **70** do not reach a minimum posterior of 0.90 across the five counter-track settings, the score floor used for the 273 post-cutoff additions. Forty-five reach that floor; this does not mean they all pass the additional filter conditions. The inherited list is a different cohort: all 21,941 currently retained inherited rows are `listed_uncontradicted` under Phase 10, which means no exclusion from that test, not verified identity. Block 29 is a separate cross-check with its published caveat.
 
-The following are review flags, not proof of a different miner. Only block 30,123 was removed in this update:
+The following are review flags, not proof of a different miner. All 70 are withheld from the public website, downloads, and totals, but remain here and in the October source and Phase 10 model files. Block 30,123 is separately excluded on contrary attribution evidence:
 
 | Phase 10 tier | Count | Heights |
 |---|---:|---|

@@ -1,9 +1,9 @@
 {
-  "btc_usd": 42357.82,
+  "btc_usd": 43180.4,
   "sources": [
     "CoinGecko",
     "Coinbase",
     "Kraken"
   ],
-  "updated_utc": "2026-12-05T14:01:58Z"
+  "updated_utc": "2026-12-06T00:45:51Z"
 }

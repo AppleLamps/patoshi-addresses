@@ -847,13 +847,13 @@
       </div>
       <div class="stat">
         <dt>No spend found</dt>
-        <dd id="statOpen">21,205</dd>
-        <small>Spend snapshots: Sep 27, Oct 11, Nov 28</small>
+        <dd id="statOpen">21,204</dd>
+        <small>Historical snapshots + confirmed spend updates</small>
       </div>
       <div class="stat">
         <dt>Confirmed spent</dt>
-        <dd id="statSpent">19</dd>
-        <small><span id="statSpentBtc">950</span> BTC in original rewards</small>
+        <dd id="statSpent">20</dd>
+        <small><span id="statSpentBtc">1,000</span> BTC in original rewards</small>
       </div>
     </dl>
 
@@ -954,7 +954,7 @@
     <section class="notes" aria-label="Dataset notes">
       <article class="note">
         <h3>Spend-status dates</h3>
-        <p>The original list was spend-checked through block 968,902 on September 27, 2026. The October additions were checked separately on October 11, 2026, and the post-cutoff additions on November 28, 2026. The displayed original reward amounts use those snapshots.</p>
+        <p>The original list was spend-checked through block 968,902 on September 27, 2026. The October additions were checked separately on October 11, 2026, and the post-cutoff additions on November 28, 2026. The displayed original reward amounts use those snapshots plus the separately verified <a href="https://mempool.space/tx/82945ecd578d1ec484e470833c6bc1bf332f2ce1ecd2d2636ef8f17053b1b3ad">December 7 spend of block 30,250’s reward</a>.</p>
       </article>
       <article class="note">
         <h3>Original reward versus key balance</h3>
@@ -980,7 +980,7 @@
     (function () {
       "use strict";
 
-      var DATA_URL = "data.json?v=strict-review-20261205";
+      var DATA_URL = "data.json?v=spend-update-20261220";
       var mobileLayout = window.matchMedia("(max-width: 720px)");
       var PAGE_SIZE = mobileLayout.matches ? 18 : 40;
       var F = {
@@ -1421,6 +1421,32 @@
             var crossSource = manifest.cross_check_additions || [];
             var crossChecked = crossSource.filter(function (row) { return !removed.has(row[F.height]); });
             var rows = base.concat(tail, crossChecked);
+            var updates = new Map();
+            (manifest.spend_updates || []).forEach(function (entry) {
+              if (!Number.isSafeInteger(entry.height) || updates.has(entry.height) ||
+                  !/^[0-9a-f]{64}$/.test(entry.coinbase_txid) || !/^[0-9a-f]{64}$/.test(entry.spending_txid) ||
+                  !Number.isSafeInteger(entry.spending_height) || entry.spending_height <= entry.height ||
+                  !/^\d{4}-\d{2}-\d{2} \d{2}:\d{2}:\d{2}$/.test(entry.spending_timestamp)) {
+                throw new Error("Invalid verified spend update");
+              }
+              updates.set(entry.height, entry);
+            });
+            rows = rows.map(function (row) {
+              var entry = updates.get(row[F.height]);
+              if (!entry) return row;
+              if (row[F.coinbase] !== entry.coinbase_txid || row[F.spent] || row[F.balance] !== row[F.original]) {
+                throw new Error("Verified spend does not match an open reward");
+              }
+              updates.delete(entry.height);
+              var revised = row.slice();
+              revised[F.balance] = 0;
+              revised[F.spent] = 1;
+              revised[F.spendHeight] = entry.spending_height;
+              revised[F.spendTx] = entry.spending_txid;
+              revised[F.spendTime] = entry.spending_timestamp;
+              return revised;
+            });
+            if (updates.size) throw new Error("Verified spend has no indexed reward");
             var unique = new Set(rows.map(function (row) { return row[F.height]; }));
             if (raw.records.length - base.length !== excluded.size + withheld.size + manifest.meta.withheld_inherited_count ||
                 crossSource.length - crossChecked.length !== manifest.meta.withheld_cross_check_count ||

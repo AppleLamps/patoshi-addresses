@@ -62,12 +62,12 @@
     "snapshot_utc": "2026-09-27 23:24:41 UTC",
     "query_utc": "2026-09-27 23:31\u201323:37 UTC",
     "total_original_sats": 106120227000000,
-    "total_balance_sats": 106025227000000,
-    "spent_count": 19,
-    "unspent_count": 21205,
+    "total_balance_sats": 106020227000000,
+    "spent_count": 20,
+    "unspent_count": 21204,
     "first_height": 3,
     "last_height": 54311,
-    "note": "Curated index: 12 original-list and 18 October-addition entries excluded on co-spend evidence; October addition block 30,123 excluded after a separate counter-track review. Recorded balances measure only the original P2PK coinbase outpoints at their spend snapshots, not current balances by key. Later payments and change are excluded. An additional 70 October additions are withheld from the public index for falling below the later Phase 10 score floor; their rows and scores remain in the research audit. The strict public index also withholds 1,035 inherited entries without a confirmed counter-track fit and cross-check block 29, which did not pass the published-anchors-only test. Withholding is not an attribution to another miner.",
+    "note": "Curated index: 12 original-list and 18 October-addition entries excluded on co-spend evidence; October addition block 30,123 excluded after a separate counter-track review. Recorded balances measure only the original P2PK coinbase outpoints at their spend snapshots, not current balances by key. Later payments and change are excluded. An additional 70 October additions are withheld from the public index for falling below the later Phase 10 score floor; their rows and scores remain in the research audit. The strict public index also withholds 1,035 inherited entries without a confirmed counter-track fit and cross-check block 29, which did not pass the published-anchors-only test. Withholding is not an attribution to another miner. One original reward spend confirmed on December 7, 2026, is applied as an update to the historical snapshots.",
     "published_count": 20906,
     "high_confidence_additions": 3,
     "tier2_confirmed_additions": 47,
@@ -1222,5 +1222,14 @@
     49867,
     49957,
     49973
+  ],
+  "spend_updates": [
+    {
+      "height": 30250,
+      "coinbase_txid": "51949c1cb56d1e353d709a695e451c9413b828db4cde7cd8560d613ff4b5642e",
+      "spending_height": 979184,
+      "spending_txid": "82945ecd578d1ec484e470833c6bc1bf332f2ce1ecd2d2636ef8f17053b1b3ad",
+      "spending_timestamp": "2026-12-07 19:05:20"
+    }
   ]
 }
